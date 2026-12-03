@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.10 — all rolls on 1:1 pages; printer icon; Word templates; .pkg installer (14 Nov–1 Dec, installed)
+
+- **AM99012 and S0904980 converted to 1:1 printable-area pages** — all six
+  rolls now ship one Word page that *is* the reachable area (`LW_33x88.5`,
+  `LW_102.2x159.9`), signed off by the user.
+- **Custom printer icon**: the LW650XL photo as `LW650XL_Labels.icns`
+  (transparent cutout via the macOS Vision framework), wired in with
+  `*APPrinterIconPath` and copied to `/Library/Printers/Icons/` by
+  `install.sh`.
+- **Word templates** (`workflow/word/templates/`): one working `.docx` per
+  roll with page size, orientation and design notes.
+- **`measure plumb --rail`**: on 1:1 pages the box middle is no longer the
+  cut groove, so the rail is passable explicitly (AM11353: `--rail 10.5`).
+- **PPD defaults re-pointed to `LW_33x88.5`**: after the 1:1 conversions
+  the old `*DefaultPageSize: LW_57x32` pointed at a removed size — a fresh
+  install then assumed landscape (laptop bug, 19 Nov).
+- **The Word "other paper" trap** (3 Dec): Word rounds a label page to
+  whole twips — 88.5 × 33 mm becomes 88.19 × 32.81 mm — so after a driver
+  reinstall Word no longer matches the PPD size and silently prints with
+  **"other paper"**, same dimensions. The filter's unknown-media fallback
+  then normalises the long side as the label width: a Word **landscape**
+  page on a **portrait** roll comes out 90° wrong. Fix in Word: Page Setup
+  → select the real PPD size (not the same-size custom entry) and save.
+  Driver-side hardening (swap-aware matching for unknown media) is a known
+  possible follow-up.
+
 ## 1.9 — AM99017 registered; letterbox fit; printable-area page (13 Nov, installed)
 
 - New roll **AM99017** (21.31 × 49.93 mm, vendor nominal 21.3 × 52.5): vendor

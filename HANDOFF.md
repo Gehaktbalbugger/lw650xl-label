@@ -314,8 +314,10 @@ The roll Labellife could already print — our task: turn the PPD size
   then maps both Word orientations 1:1 onto the printable box:
   **landscape = content upright on the label**, **straight = content
   rotated 90° clockwise** (reads sideways). Both AM11354 orientations are
-  regression-tested (`test_filter.py` §9); the sideways direction is not
-  yet user-confirmed — if it should read the other way, that is a
+  regression-tested (`test_filter.py` §9). Known trap (3 Dec): after a
+  reinstall Word falls back to "other paper" (its twips-rounded page dims)
+  and the landscape print comes out 90° wrong — re-select the real PPD
+  size in Page Setup (see KNOWLEDGE, Word "other paper" trap) — if it should read the other way, that is a
   `rotate=180` feature to add.
 - **Word landscape screen → label mapping** (confirmed in print on
   AM99012, 14 Nov): in landscape the **feed runs left → right** on the

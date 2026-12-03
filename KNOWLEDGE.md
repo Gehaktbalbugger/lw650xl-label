@@ -169,6 +169,16 @@ direction):
   differ wherever dead zones or margins exist. The eight unmeasured built-in sizes
   were removed from the PPD (13 Nov) — they come back the same way as any
   roll: measure, then `add-size.sh`.
+- **The Word "other paper" trap** (3 Dec): Word stores a label page in
+  whole twips, so 88.5 × 33 mm is saved as 88.19 × 32.81 mm — after a
+  driver reinstall Word no longer matches the PPD size and quietly prints
+  with "other paper" (same dims, different origin). The unknown-media
+  fallback normalises the long side as the label width, so a Word
+  **landscape** page on a **portrait** roll prints 90° wrong. Fix in Word:
+  Page Setup → pick the real PPD size (not the same-size custom entry) and
+  save the template. `pgSz` evidence in the AM99012 template:
+  `<w:pgSz w:w="5000" w:h="1860" w:orient="landscape"/>` = 250 × 93 pt.
+  Possible driver follow-up: swap-aware roll matching for unknown media.
 - **Portrait-authored pages for landscape labels** (the Word orientation
   toggle): Word only offers the straight/landscape switch for
   **portrait-dimensioned** pages — a landscape-dimensioned PPD size locks
